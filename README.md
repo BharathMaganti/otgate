@@ -4,6 +4,10 @@
 
 It is tool-agnostic. It reads Jaeger JSON and OpenTelemetry OTLP/JSON (including the Collector's file-exporter JSONL), so it works with any load generator (JMeter, Locust, k6, Gatling) and any OpenTelemetry-instrumented stack.
 
+![otgate demo: the same synthetic traces pass the default 0.8 gate and are blocked at a stricter 0.95 threshold](docs/otgate-demo.gif)
+
+*Real `otgate` output on synthetic demo traces. The run scores 0.92 and lists the blind spots it found. It passes the default 0.8 gate and is blocked at a stricter 0.95 threshold; a blocked run exits with code 1, which fails the CI/CD stage.*
+
 ## The Visibility Score
 
 | Component | Weight | A transaction passes when… |
